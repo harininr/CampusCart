@@ -1,0 +1,330 @@
+/* ============================================================
+   CampusCart – admin.css
+   Admin Panel Specific Styles
+   ============================================================ */
+
+/* Admin layout uses same sidebar/main-content from main.css */
+/* These are admin-specific overrides and additions */
+
+.admin-sidebar { background: var(--color-dark-green); }
+.admin-sidebar .sidebar-item { color: rgba(255,255,255,0.7); }
+.admin-sidebar .sidebar-item.active { background: rgba(74,222,128,0.12); color: var(--color-accent); }
+
+/* Admin header strip */
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-topbar-title {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Data Table (Admin) */
+.data-table-card {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.data-table-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.data-table-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.data-table-title i { color: var(--color-accent); }
+
+.data-table-search {
+  position: relative;
+  min-width: 240px;
+}
+
+.data-table-search input {
+  width: 100%;
+  padding: var(--space-2) var(--space-4) var(--space-2) 2.5rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  background: var(--color-bg);
+  transition: all var(--transition-base);
+  font-family: inherit;
+}
+
+.data-table-search input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: white;
+}
+
+.data-table-search i {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+/* Student Card in Admin */
+.student-table-avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.student-table-img {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--color-light-green);
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary);
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.student-table-info { flex: 1; }
+.student-table-name { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text); }
+.student-table-email { font-size: var(--font-size-xs); color: var(--color-muted); }
+
+/* Action buttons in tables */
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.action-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.action-btn-view   { background: #EFF6FF; color: #3B82F6; }
+.action-btn-edit   { background: #FEF9C3; color: #CA8A04; }
+.action-btn-delete { background: #FEE2E2; color: #DC2626; }
+.action-btn-suspend { background: #FFF7ED; color: #EA580C; }
+
+.action-btn:hover { transform: scale(1.12); filter: brightness(0.9); }
+
+/* Admin stats - 5 column */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+@media (max-width: 1280px) { .admin-stats-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px)  { .admin-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px)  { .admin-stats-grid { grid-template-columns: 1fr; } }
+
+/* Admin Chart Card */
+.chart-card {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+  height: 100%;
+}
+
+.chart-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.chart-card-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-card-title i { color: var(--color-accent); }
+
+/* Category management */
+.category-mgmt-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3);
+  transition: all var(--transition-fast);
+}
+
+.category-mgmt-card:hover { border-color: var(--color-accent); box-shadow: var(--shadow-sm); }
+
+.category-mgmt-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--color-light-green);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.category-mgmt-info { flex: 1; }
+.category-mgmt-name  { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text); }
+.category-mgmt-count { font-size: var(--font-size-xs); color: var(--color-muted); }
+
+/* Reports page */
+.report-metric {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.report-metric-label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-2);
+}
+
+.report-metric-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 900;
+  color: var(--color-primary);
+}
+
+.report-metric-sub {
+  font-size: var(--font-size-xs);
+  color: var(--color-muted);
+  margin-top: var(--space-1);
+}
+
+/* Audit log */
+.audit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.audit-item:last-child { border-bottom: none; }
+
+.audit-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-light-green);
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.audit-action { font-weight: 700; color: var(--color-text); }
+.audit-desc   { color: var(--color-muted); font-size: var(--font-size-xs); margin-top: 2px; }
+.audit-meta   { font-size: 11px; color: var(--color-muted); display: flex; gap: var(--space-3); margin-top: 2px; }
+
+/* Confirmation modal highlight */
+.confirm-danger-text {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.modal-icon-warning {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  background: #FEF2F2;
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto var(--space-4);
+}
+
+/* Filter bar (admin) */
+.admin-filter-bar {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+  align-items: center;
+}
+
+.admin-filter-bar select {
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  background: var(--color-card);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--color-text);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.admin-filter-bar select:focus { outline: none; border-color: var(--color-accent); }
